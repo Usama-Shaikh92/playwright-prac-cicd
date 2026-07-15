@@ -1,18 +1,17 @@
 import { test, expect } from '@playwright/test';
 
-test('has title', async ({ page }) => {
-  await page.goto('https://playwright.dev/');
+test('TC001 - Verify successful login', async ({ page }) => {
 
-  // Expect a title "to contain" a substring.
-  await expect(page).toHaveTitle(/Playwright/);
-});
+  await page.goto('http://127.0.0.1:5500/Playwright-prac-CICD/app/login.html');
 
-test('get started link', async ({ page }) => {
-  await page.goto('https://playwright.dev/');
+  await page.locator('#username').fill('admin');
 
-  // Click the get started link.
-  await page.getByRole('link', { name: 'Get started' }).click();
+  await page.locator('#password').fill('admin123');
 
-  // Expects page to have a heading with the name of Installation.
-  await expect(page.getByRole('heading', { name: 'Installation' })).toBeVisible();
+  await page.locator('#loginBtn').click();
+
+  await expect(page).toHaveURL(/dashboard\.html/);
+
+  await expect(page.locator('#welcome')).toHaveText('Welcome to Dashboard');
+
 });
